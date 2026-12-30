@@ -1,0 +1,142 @@
+<svg viewBox="0 0 1120 460" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif; background-color: #0F172A; border-radius: 12px;">
+  <defs>
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A5F" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+    <linearGradient id="cardTeal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#115E59" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="cardIndigo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#312E81" />
+      <stop offset="100%" stop-color="#1E1B4B" />
+    </linearGradient>
+    <linearGradient id="cardAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F" />
+      <stop offset="100%" stop-color="#451A03" />
+    </linearGradient>
+
+    
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399" />
+    </marker>
+  </defs>
+
+  
+  <rect x="0" y="0" width="1120" height="460" rx="12" fill="url(#bgGrad)" />
+
+  
+  <text x="40" y="42" fill="#F8FAFC" font-size="20" font-weight="700" letter-spacing="0.3">AI-Enabled PMO Governance &amp; Analytics Architecture</text>
+  <text x="40" y="64" fill="#94A3B8" font-size="12.5">End-to-end flow: Source Systems → Automated AI Workflows → Power BI Star Schema → Executive Command Center</text>
+  <rect x="915" y="28" width="165" height="28" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-width="1" />
+  <text x="997" y="46" fill="#38BDF8" font-size="11" font-weight="600" text-anchor="middle">REPRESENTATIVE MODEL</text>
+
+  
+  <text x="135" y="102" fill="#94A3B8" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">1. DATA SOURCES</text>
+  
+  <rect x="40" y="116" width="190" height="62" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.2" />
+  <text x="135" y="142" fill="#F1F5F9" font-size="13" font-weight="600" text-anchor="middle">Delivery Trackers</text>
+  <text x="135" y="160" fill="#94A3B8" font-size="11" text-anchor="middle">Jira / Azure DevOps / CSV</text>
+
+  <rect x="40" y="194" width="190" height="62" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.2" />
+  <text x="135" y="220" fill="#F1F5F9" font-size="13" font-weight="600" text-anchor="middle">Budget &amp; ERP Logs</text>
+  <text x="135" y="238" fill="#94A3B8" font-size="11" text-anchor="middle">Actuals / Forecasts / Vendor SLAs</text>
+
+  <rect x="40" y="272" width="190" height="62" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.2" />
+  <text x="135" y="298" fill="#F1F5F9" font-size="13" font-weight="600" text-anchor="middle">Meeting Transcripts</text>
+  <text x="135" y="316" fill="#94A3B8" font-size="11" text-anchor="middle">Teams / Meet / SteerCo Notes</text>
+
+  <rect x="40" y="350" width="190" height="62" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.2" />
+  <text x="135" y="376" fill="#F1F5F9" font-size="13" font-weight="600" text-anchor="middle">Governance Repos</text>
+  <text x="135" y="394" fill="#94A3B8" font-size="11" text-anchor="middle">Stage-Gates / RACI / RAID Logs</text>
+
+  
+  <path d="M 230 147 L 282 147" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)" />
+  <path d="M 230 225 L 282 225" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)" />
+  <path d="M 230 303 L 282 245" stroke="#38BDF8" stroke-width="1.6" marker-end="url(#arrowCyan)" />
+  <path d="M 230 381 L 282 340" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  
+  <text x="415" y="102" fill="#38BDF8" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">2. AI AUTOMATION LAYER</text>
+  
+  <rect x="288" y="116" width="254" height="296" rx="10" fill="url(#cardBlue)" stroke="#38BDF8" stroke-width="1.4" />
+  <text x="415" y="140" fill="#7DD3FC" font-size="11.5" font-weight="600" text-anchor="middle">n8n / Power Automate / Python + LLM</text>
+
+  <rect x="306" y="156" width="218" height="64" rx="7" fill="#0F172A" fill-opacity="0.7" stroke="#334155" />
+  <text x="415" y="180" fill="#F8FAFC" font-size="12.5" font-weight="600" text-anchor="middle">Weekly Status Brief Agent</text>
+  <text x="415" y="198" fill="#94A3B8" font-size="10.5" text-anchor="middle">Delta Check → LLM Summary → HITL</text>
+
+  <rect x="306" y="234" width="218" height="64" rx="7" fill="#0F172A" fill-opacity="0.7" stroke="#334155" />
+  <text x="415" y="258" fill="#F8FAFC" font-size="12.5" font-weight="600" text-anchor="middle">Transcript → RAID Extractor</text>
+  <text x="415" y="276" fill="#94A3B8" font-size="10.5" text-anchor="middle">Auto-logs Actions, Owners &amp; Risks</text>
+
+  <rect x="306" y="312" width="218" height="64" rx="7" fill="#0F172A" fill-opacity="0.7" stroke="#334155" />
+  <text x="415" y="336" fill="#F8FAFC" font-size="12.5" font-weight="600" text-anchor="middle">Watermelon Alert Engine</text>
+  <text x="415" y="354" fill="#94A3B8" font-size="10.5" text-anchor="middle">Flags "Green" Projects with Risk Signals</text>
+
+  <text x="415" y="396" fill="#34D399" font-size="11" font-weight="600" text-anchor="middle">⚡ -65% Manual Reporting Effort</text>
+
+  
+  <path d="M 542 225 L 594 225" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrowCyan)" />
+  <path d="M 542 344 L 594 315" stroke="#34D399" stroke-width="1.6" marker-end="url(#arrowEmerald)" />
+
+  
+  <text x="705" y="102" fill="#FBBF24" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">3. POWER BI &amp; DATA MODEL</text>
+  
+  <rect x="600" y="116" width="210" height="296" rx="10" fill="url(#cardAmber)" stroke="#F59E0B" stroke-width="1.4" />
+  <text x="705" y="140" fill="#FDE68A" font-size="11.5" font-weight="600" text-anchor="middle">Star Schema &amp; DAX Layer</text>
+
+  <rect x="616" y="156" width="178" height="58" rx="6" fill="#0F172A" fill-opacity="0.75" stroke="#78350F" />
+  <text x="705" y="180" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">Fact_Portfolio</text>
+  <text x="705" y="198" fill="#CBD5E1" font-size="10.5" text-anchor="middle">Budget, Spend, RAG, Risk</text>
+
+  <rect x="616" y="226" width="178" height="58" rx="6" fill="#0F172A" fill-opacity="0.75" stroke="#78350F" />
+  <text x="705" y="250" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">Dim_Date / BU / Gate</text>
+  <text x="705" y="268" fill="#CBD5E1" font-size="10.5" text-anchor="middle">Stage-Gate &amp; Org Hierarchy</text>
+
+  <rect x="616" y="296" width="178" height="96" rx="6" fill="#0F172A" fill-opacity="0.75" stroke="#F59E0B" stroke-opacity="0.6" />
+  <text x="705" y="320" fill="#FDE68A" font-size="11.5" font-weight="600" text-anchor="middle">Core DAX KPIs</text>
+  <text x="705" y="340" fill="#E2E8F0" font-size="10.5" text-anchor="middle">• Budget Variance %</text>
+  <text x="705" y="357" fill="#E2E8F0" font-size="10.5" text-anchor="middle">• On-Time Milestone %</text>
+  <text x="705" y="374" fill="#E2E8F0" font-size="10.5" text-anchor="middle">• AI Portfolio Maturity %</text>
+
+  
+  <path d="M 810 225 L 862 225" stroke="#34D399" stroke-width="1.8" marker-end="url(#arrowEmerald)" />
+  <path d="M 810 344 L 862 344" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrow)" />
+
+  
+  <text x="974" y="102" fill="#34D399" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">4. EXECUTIVE VIEWS</text>
+  
+  <rect x="868" y="116" width="212" height="296" rx="10" fill="url(#cardIndigo)" stroke="#818CF8" stroke-width="1.4" />
+  <text x="974" y="140" fill="#C7D2FE" font-size="11.5" font-weight="600" text-anchor="middle">PMO Governance Dashboard</text>
+
+  <rect x="884" y="156" width="180" height="54" rx="6" fill="#0F172A" fill-opacity="0.75" stroke="#4338CA" />
+  <text x="974" y="178" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">CTO View</text>
+  <text x="974" y="195" fill="#94A3B8" font-size="10.2" text-anchor="middle">AI Evals, Guardrails &amp; ROI</text>
+
+  <rect x="884" y="220" width="180" height="54" rx="6" fill="#0F172A" fill-opacity="0.75" stroke="#4338CA" />
+  <text x="974" y="242" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">PMO Head View</text>
+  <text x="974" y="259" fill="#94A3B8" font-size="10.2" text-anchor="middle">Stage-Gates &amp; Compliance</text>
+
+  <rect x="884" y="284" width="180" height="54" rx="6" fill="#0F172A" fill-opacity="0.75" stroke="#4338CA" />
+  <text x="974" y="306" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">Delivery / Program Head</text>
+  <text x="974" y="323" fill="#94A3B8" font-size="10.2" text-anchor="middle">RAG, Burn Rate &amp; Escalations</text>
+
+  <rect x="884" y="348" width="180" height="44" rx="6" fill="#064E3B" fill-opacity="0.8" stroke="#34D399" />
+  <text x="974" y="374" fill="#6EE7B7" font-size="11.5" font-weight="600" text-anchor="middle">Live GitHub Pages + Power BI</text>
+
+  
+  <text x="40" y="440" fill="#64748B" font-size="11">Governance Standard: Human-in-the-Loop (HITL) validation enforced prior to executive distribution • Automated escalation for Variance &gt; 10% or Risk Score &gt; 12</text>
+</svg>

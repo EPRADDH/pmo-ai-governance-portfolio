@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PMO Governance & End-to-End AI Delivery Command Center</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              700: '#1e3a5f',
+              800: '#13294b',
+              900: '#0b192c',
+              950: '#07111e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tab-active {
+      background-color: #0b192c;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(11, 25, 44, 0.18);
+    }
+    .tab-inactive {
+      color: #475569;
+      background-color: transparent;
+    }
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+    .stage-active {
+      border-color: #0b192c;
+      background-color: #f0f4f8;
+      box-shadow: 0 4px 12px rgba(11, 25, 44, 0.08);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom subtle scrollbar for tables */
+    ::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP EXECUTIVE HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand / Name -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-sm">
+              PD
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Pradeep Dhote</h1>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                  <i data-lucide="shield-check" class="w-3 h-3 text-emerald-600"></i>
+                  Sanitized Representative Portfolio Model
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 font-medium">Principal PMO &amp; AI Delivery Leader</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- External Links -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+            <i data-lucide="linkedin" class="w-3.5 h-3.5"></i> LinkedIn
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+            <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub
+          </a>
+          <a href="mailto:pradeep.dhote@example.com"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-navy-900 hover:bg-navy-800 transition shadow-sm">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i> Contact
+          </a>
+        </div>
+      </div>
+
+      <!-- AUDIENCE QUICK-JUMP / NAVIGATION TABS -->
+      <nav aria-label="Dashboard sections" class="flex items-center gap-1.5 overflow-x-auto pb-3 pt-1">
+        <button data-tab="overview" class="nav-tab tab-active inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+          Overview <span class="hidden sm:inline opacity-75 font-normal">(Executive Portfolio)</span>
+        </button>
+        <button data-tab="governance" class="nav-tab tab-inactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+          <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+          Governance &amp; Stage-Gates
+        </button>
+        <button data-tab="lifecycle" class="nav-tab tab-inactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          AI Delivery Lifecycle
+        </button>
+        <button data-tab="evidence" class="nav-tab tab-inactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i>
+          Evidence &amp; Case Studies
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- HERO SECTION: PROOF OF EXECUTION -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-navy-50 text-navy-900 text-xs font-semibold mb-4 border border-navy-100">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          PMO Governance &amp; End-to-End AI Delivery Command Center
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+          Bridging Enterprise Delivery Rigor with Agentic AI Execution — I turn ambiguous AI initiatives and complex infrastructure programs into governed, measurable business outcomes.
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600">
+          Designed for CTOs, PMO Heads, Program Directors, Delivery Heads, and Talent Leaders to inspect live evidence of governance discipline, portfolio health monitoring, and end-to-end AI execution—not just read a static resume.
+        </p>
+      </div>
+
+      <!-- 4 KPI HERO CARDS -->
+      <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">On-Time Delivery</span>
+            <i data-lucide="calendar-check" class="w-4 h-4 text-navy-800"></i>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-slate-900">94%</span>
+          </div>
+          <div class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <i data-lucide="trending-up" class="w-3 h-3"></i> +18% vs baseline
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">AI Pilot-to-Prod</span>
+            <i data-lucide="sparkles" class="w-4 h-4 text-navy-800"></i>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-slate-900">4 of 5</span>
+          </div>
+          <div class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <i data-lucide="shield" class="w-3 h-3"></i> Gate 2 ROI enforced
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">PMO Reporting Effort</span>
+            <i data-lucide="zap" class="w-4 h-4 text-navy-800"></i>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-slate-900">-65%</span>
+          </div>
+          <div class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-sky-50 text-sky-700 border border-sky-200">
+            <i data-lucide="bot" class="w-3 h-3"></i> AI-automated synthesis
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Budget / Schedule Var.</span>
+            <i data-lucide="gauge" class="w-4 h-4 text-navy-800"></i>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-extrabold text-slate-900">&le; 4%</span>
+          </div>
+          <div class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+            <i data-lucide="layers" class="w-3 h-3"></i> Multi-vendor programs
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: OVERVIEW (EXECUTIVE PORTFOLIO) -->
+    <section id="tab-overview" class="tab-panel space-y-6 fade-in">
+      <!-- Filter Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="filter" class="w-4 h-4 text-navy-800"></i>
+          <h3 class="text-sm font-bold text-slate-900">Portfolio Health Filters</h3>
+          <span id="filtered-count" class="ml-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">6 projects</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Business Unit Filter -->
+          <div class="flex items-center gap-2">
+            <label for="filter-bu" class="text-xs font-medium text-slate-500">Business Unit:</label>
+            <select id="filter-bu" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy-800">
+              <option value="All">All Units</option>
+              <option value="Telecom & Infra">Telecom &amp; Infra</option>
+              <option value="Digital/IT">Digital/IT</option>
+              <option value="AI Transformation">AI Transformation</option>
+            </select>
+          </div>
+
+          <!-- RAG Status Filter -->
+          <div class="flex items-center gap-2">
+            <label for="filter-rag" class="text-xs font-medium text-slate-500">RAG Status:</label>
+            <select id="filter-rag" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy-800">
+              <option value="All">All Statuses</option>
+              <option value="Green">Green</option>
+              <option value="Amber">Amber</option>
+              <option value="Red">Red</option>
+            </select>
+          </div>
+
+          <button id="reset-filters" class="text-xs font-medium text-navy-800 hover:underline px-2 py-1">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Budget vs Actual Chart (2 cols) -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Budget vs. Actual Burn ($M)</h3>
+              <p class="text-xs text-slate-500">Portfolio quarterly financial tracking across active programs</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Variance: -2.4%
+            </span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="budgetChart"></canvas>
+          </div>
+        </div>
+
+        <!-- RAG & AI Maturity Doughnut (1 col) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="mb-4">
+            <h3 class="text-sm font-bold text-slate-900">Delivery Health &amp; RAG Mix</h3>
+            <p class="text-xs text-slate-500">Live snapshot of filtered enterprise projects</p>
+          </div>
+          <div class="relative h-64 w-full flex items-center justify-center">
+            <canvas id="ragChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enterprise Portfolio Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Active Enterprise Portfolio</h3>
+            <p class="text-xs text-slate-500">Multi-vendor delivery, Stage-Gate status, risk scoring, and AI maturity level</p>
+          </div>
+          <span class="text-[11px] font-medium text-slate-400">Representative Sample Data</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-[11px] font-semibold text-slate-500 uppercase tracking-wider border-b border-slate-200">
+                <th class="px-5 py-3.5">Project</th>
+                <th class="px-4 py-3.5">Business Unit</th>
+                <th class="px-4 py-3.5">Stage-Gate</th>
+                <th class="px-4 py-3.5 text-right">Budget ($M)</th>
+                <th class="px-4 py-3.5 text-center">RAG Status</th>
+                <th class="px-4 py-3.5 text-center">Risk Score</th>
+                <th class="px-5 py-3.5">AI Maturity</th>
+              </tr>
+            </thead>
+            <tbody id="portfolio-tbody" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GOVERNANCE & STAGE-GATES -->
+    <section id="tab-governance" class="tab-panel hidden space-y-6 fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-200">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-800 uppercase tracking-wider mb-1">
+              <i data-lucide="clipboard-check" class="w-4 h-4"></i> Interactive Governance Tool
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">AI PMO Stage-Gate Readiness Checklist</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Toggle the controls below to experience how I gate high-risk AI and enterprise infrastructure programs before approving production release or capital spend.
+            </p>
+          </div>
+          <!-- Live Readiness Score Widget -->
+          <div class="min-w-[220px] p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-600">Gate Readiness Score</span>
+              <span id="readiness-percent" class="text-navy-900 font-bold">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="readiness-bar" class="h-full bg-navy-900 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+            </div>
+            <p id="readiness-status" class="mt-2 text-[11px] font-medium text-rose-600">Action Required: Gate Not Ready</p>
+          </div>
+        </div>
+
+        <!-- Checklist Items -->
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4" id="checklist-container">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <p class="text-xs text-slate-500">
+            Tip: Try checking all items to see the executive go-live readiness verdict update in real time.
+          </p>
+          <div class="flex gap-2">
+            <button id="check-all-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white hover:bg-navy-800 transition">
+              Approve All Controls
+            </button>
+            <button id="clear-all-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Reset Checklist
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AI DELIVERY LIFECYCLE -->
+    <section id="tab-lifecycle" class="tab-panel hidden space-y-6 fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="mb-6">
+          <h3 class="text-xl font-bold text-slate-900">End-to-End AI &amp; Project Delivery Lifecycle</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Click any stage below to compare a <strong>Traditional PM approach</strong> with my <strong>AI + Governance Rigor approach</strong>, exit criteria, and linked artifacts.
+          </p>
+        </div>
+
+        <!-- 6-Stage Stepper Grid -->
+        <div id="lifecycle-stepper" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Selected Stage Detail Panel -->
+        <div id="lifecycle-detail" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 transition-all">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EVIDENCE & CASE STUDIES -->
+    <section id="tab-evidence" class="tab-panel hidden space-y-6 fade-in">
+      <div class="mb-2">
+        <h3 class="text-xl font-bold text-slate-900">Evidence of Capability — Executive Decision Logs</h3>
+        <p class="text-sm text-slate-600 mt-1">
+          Senior leaders hire for judgment under pressure. Each card below follows <strong>Signal Detected &rarr; Governance Action &rarr; Measurable Outcome</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Card 1: Delivery Head & Program Director -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                Delivery Head &amp; Program Director
+              </span>
+              <i data-lucide="life-buoy" class="w-4 h-4 text-amber-600"></i>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mb-4">Rescuing a Drifting Program</h4>
+
+            <div class="space-y-4 text-xs leading-relaxed">
+              <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100">
+                <span class="block font-bold text-rose-800 uppercase tracking-wide text-[10px] mb-1">1. Signal Detected</span>
+                <p class="text-slate-700">Critical path slipped 3 weeks due to cross-vendor API delays and unlogged scope creep while status slides still reported "Green" (watermelon effect).</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="block font-bold text-navy-900 uppercase tracking-wide text-[10px] mb-1">2. Governance Action</span>
+                <p class="text-slate-700">Enforced a hard Change Control freeze, rebuilt the integrated tracker with single-threaded owners, moved vendor syncs to daily 15-min blocker standups, and escalated two trade-off options to SteerCo.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                <span class="block font-bold text-emerald-800 uppercase tracking-wide text-[10px] mb-1">3. Measurable Outcome</span>
+                <p class="text-slate-800 font-medium">Recovered 2.5 weeks on the critical path, cut unapproved scope by 100%, and delivered Phase 1 within <strong>3.8% of baseline budget</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: CTO -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 text-sky-800 border border-sky-200">
+                CTO View
+              </span>
+              <i data-lucide="cpu" class="w-4 h-4 text-sky-700"></i>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mb-4">Taking an AI Initiative from POC to Production</h4>
+
+            <div class="space-y-4 text-xs leading-relaxed">
+              <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100">
+                <span class="block font-bold text-rose-800 uppercase tracking-wide text-[10px] mb-1">1. Signal Detected</span>
+                <p class="text-slate-700">GenAI triage assistant POC showed inconsistent accuracy (~72%) and uncapped inference spend, causing leadership to stall production approval.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="block font-bold text-navy-900 uppercase tracking-wide text-[10px] mb-1">2. Governance Action</span>
+                <p class="text-slate-700">Introduced an AI Readiness Gate: golden eval set (50 test cases), hard guardrails (&ge;92% groundedness, &lt;2.5s latency, HITL review on high-risk outputs), and fallback routing caps.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                <span class="block font-bold text-emerald-800 uppercase tracking-wide text-[10px] mb-1">3. Measurable Outcome</span>
+                <p class="text-slate-800 font-medium">Moved from stalled POC to production in <strong>6 weeks</strong>, achieving <strong>94% evaluation accuracy</strong> and a <strong>40% reduction in manual triage time</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: PMO Head -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                PMO Head View
+              </span>
+              <i data-lucide="bot" class="w-4 h-4 text-emerald-700"></i>
+            </div>
+            <h4 class="text-base font-bold text-slate-900 mb-4">Automating PMO Governance with AI</h4>
+
+            <div class="space-y-4 text-xs leading-relaxed">
+              <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-100">
+                <span class="block font-bold text-rose-800 uppercase tracking-wide text-[10px] mb-1">1. Signal Detected</span>
+                <p class="text-slate-700">PMs spent 8–10 hours/week manually compiling status slides, chasing RAID updates, and writing minutes—crowding out proactive risk mitigation.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="block font-bold text-navy-900 uppercase tracking-wide text-[10px] mb-1">2. Governance Action</span>
+                <p class="text-slate-700">Built an automated PMO synthesis workflow ingesting transcripts, ticket updates, and milestone sheets to auto-draft executive briefs and flag overdue dependencies.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                <span class="block font-bold text-emerald-800 uppercase tracking-wide text-[10px] mb-1">3. Measurable Outcome</span>
+                <p class="text-slate-800 font-medium">Cut manual reporting effort by <strong>65%</strong>, standardized governance across all active projects, and surfaced delivery risks <strong>2 weeks earlier</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EXECUTIVE FOOTER / CTA -->
+  <footer class="mt-12 bg-navy-950 text-slate-300 border-t border-navy-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <h3 class="text-lg font-bold text-white">Let's discuss PMO Governance &amp; AI Delivery Leadership</h3>
+        <p class="text-sm text-slate-400 mt-1">Available for Principal PMO, Program Director, and AI Delivery Transformation roles.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="mailto:pradeep.dhote@example.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-navy-950 font-semibold text-sm hover:bg-slate-100 transition shadow">
+          <i data-lucide="mail" class="w-4 h-4"></i> Start a Conversation
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-800 text-white font-semibold text-sm hover:bg-navy-700 transition border border-navy-700">
+          <i data-lucide="linkedin" class="w-4 h-4"></i> Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-navy-900/80 py-4 text-center text-xs text-slate-500">
+      &copy; 2026 Pradeep Dhote &middot; Sanitized Representative Portfolio Model &middot; Built for GitHub Pages
+    </div>
+  </footer>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // ----------------------------
+    // 1. SAMPLE ENTERPRISE DATA
+    // ----------------------------
+    const projects = [
+      {
+        name: "5G Private Network Core Rollout",
+        bu: "Telecom & Infra",
+        stage: "Gate 4: Execution",
+        budget: 4.8,
+        rag: "Green",
+        riskScore: 18,
+        aiMaturity: "Level 2: Assisted"
+      },
+      {
+        name: "AI-Enabled Telecom EMS Modernization",
+        bu: "AI Transformation",
+        stage: "Gate 3: Readiness",
+        budget: 3.2,
+        rag: "Amber",
+        riskScore: 46,
+        aiMaturity: "Level 3: Automated"
+      },
+      {
+        name: "Enterprise GenAI Triage Assistant",
+        bu: "AI Transformation",
+        stage: "Gate 5: Production",
+        budget: 1.4,
+        rag: "Green",
+        riskScore: 22,
+        aiMaturity: "Level 4: Agentic"
+      },
+      {
+        name: "Automated PMO Governance Workflow",
+        bu: "Digital/IT",
+        stage: "Gate 5: Production",
+        budget: 0.6,
+        rag: "Green",
+        riskScore: 14,
+        aiMaturity: "Level 4: Agentic"
+      },
+      {
+        name: "Cloud Data Platform Migration",
+        bu: "Digital/IT",
+        stage: "Gate 4: Execution",
+        budget: 2.9,
+        rag: "Red",
+        riskScore: 74,
+        aiMaturity: "Level 2: Assisted"
+      },
+      {
+        name: "Smart Operations Predictive Maintenance",
+        bu: "Telecom & Infra",
+        stage: "Gate 2: Architecture",
+        budget: 1.9,
+        rag: "Amber",
+        riskScore: 41,
+        aiMaturity: "Level 3: Automated"
+      }
+    ];
+
+    const lifecycleStages = [
+      {
+        num: 1,
+        title: "Discovery & Framing",
+        short: "Discovery",
+        traditional: "Gather high-level stakeholder requirements in a Word document and estimate rough timelines.",
+        rigor: "Define measurable business KPI, run an AI vs. Deterministic decision gate, audit data readiness, and validate ROI payback before funding.",
+        exitCriteria: "Signed problem statement, baseline KPI verified, data owner assigned, and Gate 1 ROI approved.",
+        artifact: "1-Page AI Charter & BRD"
+      },
+      {
+        num: 2,
+        title: "Architecture & Scoping",
+        short: "Architecture",
+        traditional: "List high-level epics and dependencies without deep non-functional or cost guardrails.",
+        rigor: "Map data pipelines, LLM/agent stack, security guardrails, human-in-the-loop (HITL) checkpoints, and multi-vendor SLAs.",
+        exitCriteria: "Approved layered architecture diagram, security sign-off, and token/infra cost ceiling.",
+        artifact: "Layered Architecture Diagram"
+      },
+      {
+        num: 3,
+        title: "Planning & Governance",
+        short: "Governance",
+        traditional: "Create a static Gantt chart with weekly status meeting reminders.",
+        rigor: "Set hard Stage-Gate exit criteria, RACI matrix, golden AI Eval framework (groundedness, latency, accuracy), and live RAID log.",
+        exitCriteria: "Baselined schedule, single-threaded owners, and approved evaluation thresholds.",
+        artifact: "Eval Framework & RACI"
+      },
+      {
+        num: 4,
+        title: "Execution & Monitoring",
+        short: "Execution",
+        traditional: "Chase project status manually in recurring syncs and compile slide decks.",
+        rigor: "Run agile delivery sprints paired with automated telemetry: sprint velocity, cost-per-token, model drift, and AI-flagged blockers.",
+        exitCriteria: "All sprint demos accepted, Eval KPIs green, and variance held within ±4%.",
+        artifact: "Live Governance Dashboard"
+      },
+      {
+        num: 5,
+        title: "Risk & Escalation",
+        short: "Risk Mgmt",
+        traditional: "React after milestones slip and draft post-hoc explanations for leadership.",
+        rigor: "Proactive RAG scoring, early-warning dependency alerts, and structured executive Decision Logs (Options → Trade-offs → Action).",
+        exitCriteria: "Top risks mitigated or formally accepted by SteerCo with assigned recovery owners.",
+        artifact: "RAID & Decision Log"
+      },
+      {
+        num: 6,
+        title: "Adoption & Value Realization",
+        short: "Value Ops",
+        traditional: "Close the project immediately after go-live and disband the delivery team.",
+        rigor: "Track actual vs. projected ROI, user adoption %, change management training, and transition smoothly into Ops/EMS monitoring.",
+        exitCriteria: "30/60/90-day adoption targets met and operational runbook handed over.",
+        artifact: "Post-Go-Live Value Report"
+      }
+    ];
+
+    const checklistItems = [
+      { id: "c1", title: "Business KPI & ROI Baseline Signed", desc: "Quantified value case approved by Finance & Sponsor." },
+      { id: "c2", title: "Data Readiness & Privacy Audit Passed", desc: "PII masking, lineage, and access controls verified." },
+      { id: "c3", title: "Golden AI Eval Dataset (≥50 cases)", desc: "Benchmarks set for accuracy, groundedness, and latency." },
+      { id: "c4", title: "Human-in-the-Loop (HITL) Defined", desc: "Escalation & manual override path for high-risk outputs." },
+      { id: "c5", title: "Cost Ceiling & Fallback Routing", desc: "Hard token/cloud budget caps with alerts configured." },
+      { id: "c6", title: "Vendor SLA & Single-Threaded Owner", desc: "Clear accountability across internal and partner teams." },
+      { id: "c7", title: "RAID Log & Decision History Active", desc: "Top risks scored with named mitigation owners." },
+      { id: "c8", title: "Ops Handover & Adoption Runbook", desc: "Monitoring dashboards and training plan ready for Day 2." }
+    ];
+
+    // ----------------------------
+    // 2. TAB NAVIGATION
+    // ----------------------------
+    const navTabs = document.querySelectorAll(".nav-tab");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    navTabs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        navTabs.forEach(b => {
+          b.classList.remove("tab-active");
+          b.classList.add("tab-inactive");
+        });
+        btn.classList.add("tab-active");
+        btn.classList.remove("tab-inactive");
+
+        tabPanels.forEach(panel => {
+          panel.classList.add("hidden");
+        });
+        document.getElementById(`tab-${target}`).classList.remove("hidden");
+        lucide.createIcons();
+      });
+    });
+
+    // ----------------------------
+    // 3. CHARTS & TABLE FILTERING
+    // ----------------------------
+    let budgetChartInstance = null;
+    let ragChartInstance = null;
+
+    function initBudgetChart() {
+      const ctx = document.getElementById("budgetChart").getContext("2d");
+      budgetChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["Q1", "Q2", "Q3", "Q4 (Proj.)"],
+          datasets: [
+            {
+              label: "Planned Budget ($M)",
+              data: [3.2, 3.8, 4.1, 3.7],
+              backgroundColor: "#cbd5e1",
+              borderRadius: 6,
+              barPercentage: 0.7
+            },
+            {
+              label: "Actual / Forecast Burn ($M)",
+              data: [3.1, 3.7, 3.95, 3.65],
+              backgroundColor: "#0b192c",
+              borderRadius: 6,
+              barPercentage: 0.7
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "top",
+              align: "end",
+              labels: { boxWidth: 10, font: { family: "Inter", size: 11 } }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: "#f1f5f9" },
+              ticks: { font: { family: "Inter", size: 11 }, callback: v => `$${v}M` }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: "Inter", size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function updateRagChart(filtered) {
+      const counts = { Green: 0, Amber: 0, Red: 0 };
+      filtered.forEach(p => counts[p.rag]++);
+
+      const ctx = document.getElementById("ragChart").getContext("2d");
+      if (ragChartInstance) ragChartInstance.destroy();
+
+      ragChartInstance = new Chart(ctx, {
+        type: "doughnut",
+        data: {
+          labels: ["Green (On Track)", "Amber (Watch)", "Red (Escalated)"],
+          datasets: [{
+            data: [counts.Green, counts.Amber, counts.Red],
+            backgroundColor: ["#10b981", "#f59e0b", "#ef4444"],
+            borderWidth: 2,
+            borderColor: "#ffffff"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "66%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { boxWidth: 10, padding: 14, font: { family: "Inter", size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function getRagBadge(rag) {
+      if (rag === "Green") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Green</span>`;
+      }
+      if (rag === "Amber") {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Amber</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Red</span>`;
+    }
+
+    function renderPortfolio() {
+      const bu = document.getElementById("filter-bu").value;
+      const rag = document.getElementById("filter-rag").value;
+
+      const filtered = projects.filter(p =>
+        (bu === "All" || p.bu === bu) &&
+        (rag === "All" || p.rag === rag)
+      );
+
+      document.getElementById("filtered-count").textContent = `${filtered.length} ${filtered.length === 1 ? "project" : "projects"}`;
+
+      const tbody = document.getElementById("portfolio-tbody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-5 py-8 text-center text-slate-500 text-xs">No projects match the selected filters.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(p => `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="px-5 py-3.5 font-semibold text-slate-900 whitespace-nowrap">${p.name}</td>
+            <td class="px-4 py-3.5 text-slate-600 whitespace-nowrap">${p.bu}</td>
+            <td class="px-4 py-3.5 text-slate-700 whitespace-nowrap text-xs font-medium">${p.stage}</td>
+            <td class="px-4 py-3.5 text-right font-semibold text-slate-900">$${p.budget.toFixed(1)}M</td>
+            <td class="px-4 py-3.5 text-center">${getRagBadge(p.rag)}</td>
+            <td class="px-4 py-3.5 text-center">
+              <span class="font-bold ${p.riskScore >= 60 ? 'text-rose-600' : p.riskScore >= 35 ? 'text-amber-700' : 'text-emerald-700'}">${p.riskScore}</span>
+              <span class="text-[10px] text-slate-400">/100</span>
+            </td>
+            <td class="px-5 py-3.5 whitespace-nowrap">
+              <span class="inline-flex px-2 py-0.5 rounded-md text-xs font-medium bg-navy-50 text-navy-900 border border-navy-100">${p.aiMaturity}</span>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      updateRagChart(filtered);
+    }
+
+    document.getElementById("filter-bu").addEventListener("change", renderPortfolio);
+    document.getElementById("filter-rag").addEventListener("change", renderPortfolio);
+    document.getElementById("reset-filters").addEventListener("click", () => {
+      document.getElementById("filter-bu").value = "All";
+      document.getElementById("filter-rag").value = "All";
+      renderPortfolio();
+    });
+
+    // ----------------------------
+    // 4. LIFECYCLE STEPPER
+    // ----------------------------
+    let activeStage = 1;
+
+    function renderLifecycle() {
+      const stepper = document.getElementById("lifecycle-stepper");
+      stepper.innerHTML = lifecycleStages.map(s => `
+        <button onclick="selectStage(${s.num})"
+          class="text-left p-3 rounded-xl border transition ${s.num === activeStage ? 'stage-active border-navy-900' : 'border-slate-200 bg-white hover:bg-slate-50'}">
+          <div class="text-[10px] font-bold uppercase tracking-wider ${s.num === activeStage ? 'text-navy-900' : 'text-slate-400'}">Stage ${s.num}</div>
+          <div class="text-xs font-bold text-slate-900 mt-0.5">${s.short}</div>
+        </button>
+      `).join("");
+
+      const current = lifecycleStages.find(s => s.num === activeStage);
+      document.getElementById("lifecycle-detail").innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+          <div>
+            <span class="text-xs font-bold text-navy-800 uppercase tracking-wider">Stage ${current.num} of 6</span>
+            <h4 class="text-lg font-extrabold text-slate-900">${current.title}</h4>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-navy-900 shadow-sm">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Artifact: ${current.artifact}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-white border border-slate-200">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Traditional PM Approach</span>
+            <p class="text-sm text-slate-600 leading-relaxed">${current.traditional}</p>
+          </div>
+          <div class="p-4 rounded-xl bg-navy-900 text-white shadow-sm">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1.5">My AI + Governance Rigor Approach</span>
+            <p class="text-sm text-slate-100 leading-relaxed">${current.rigor}</p>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+          <p class="text-xs text-emerald-900"><strong>Key Exit Criteria:</strong> ${current.exitCriteria}</p>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function selectStage(num) {
+      activeStage = num;
+      renderLifecycle();
+    }
+
+    // ----------------------------
+    // 5. READINESS CHECKLIST
+    // ----------------------------
+    function renderChecklist() {
+      const container = document.getElementById("checklist-container");
+      container.innerHTML = checklistItems.map(item => `
+        <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white cursor-pointer transition">
+          <input type="checkbox" class="gate-checkbox mt-0.5 w-4 h-4 accent-navy-900 rounded cursor-pointer" data-id="${item.id}" />
+          <div>
+            <span class="block text-sm font-semibold text-slate-900">${item.title}</span>
+            <span class="block text-xs text-slate-500 mt-0.5">${item.desc}</span>
+          </div>
+        </label>
+      `).join("");
+
+      document.querySelectorAll(".gate-checkbox").forEach(cb => {
+        cb.addEventListener("change", updateReadiness);
+      });
+    }
+
+    function updateReadiness() {
+      const boxes = document.querySelectorAll(".gate-checkbox");
+      const checked = [...boxes].filter(b => b.checked).length;
+      const pct = Math.round((checked / boxes.length) * 100);
+
+      const bar = document.getElementById("readiness-bar");
+      const label = document.getElementById("readiness-percent");
+      const status = document.getElementById("readiness-status");
+
+      label.textContent = `${pct}%`;
+      bar.style.width = `${pct}%`;
+
+      if (pct === 100) {
+        bar.className = "h-full bg-emerald-600 transition-all duration-300 rounded-full";
+        status.textContent = "Approved: Production Go-Live Ready";
+        status.className = "mt-2 text-[11px] font-semibold text-emerald-700";
+      } else if (pct >= 50) {
+        bar.className = "h-full bg-amber-500 transition-all duration-300 rounded-full";
+        status.textContent = "Conditional: Complete Remaining Gates";
+        status.className = "mt-2 text-[11px] font-semibold text-amber-700";
+      } else {
+        bar.className = "h-full bg-rose-600 transition-all duration-300 rounded-full";
+        status.textContent = "Action Required: Gate Not Ready";
+        status.className = "mt-2 text-[11px] font-semibold text-rose-600";
+      }
+    }
+
+    document.getElementById("check-all-btn").addEventListener("click", () => {
+      document.querySelectorAll(".gate-checkbox").forEach(cb => cb.checked = true);
+      updateReadiness();
+    });
+    document.getElementById("clear-all-btn").addEventListener("click", () => {
+      document.querySelectorAll(".gate-checkbox").forEach(cb => cb.checked = false);
+      updateReadiness();
+    });
+
+    // ----------------------------
+    // INIT ON LOAD
+    // ----------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      initBudgetChart();
+      renderPortfolio();
+      renderLifecycle();
+      renderChecklist();
+      updateReadiness();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
