@@ -5,7 +5,7 @@
 
 ![AI-Enabled PMO Governance & Analytics Architecture](assets/pmo-architecture.svg)
 
-🌐 **Live Interactive Dashboard:** [View GitHub Pages Site](https://YOUR-USERNAME.github.io/pmo-ai-governance-portfolio/)
+🌐 **Live Interactive Dashboard:** [View GitHub Pages Site](https://epraddh.github.io/pmo-ai-governance-portfolio/)
 
 ---
 
